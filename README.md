@@ -9,7 +9,7 @@ Press the JobRat button on a job ad, check the details and save. It reads Linked
 1. Download this repo (Code, then Download ZIP) and unzip it.
 2. Open `chrome://extensions`, turn on Developer mode, choose Load unpacked and pick the unzipped folder.
 3. Press the JobRat button, then "Connect your JobRat".
-4. Press "Sign in to cloud.jobrat.app". If you run your own JobRat, type its address instead and press "Sign in to this address".
+4. Type the address of your JobRat and press "Sign in to this address". If you already have an account on cloud.jobrat.app, press "Sign in to cloud.jobrat.app" instead; it is not taking new accounts.
 5. Sign in and press Allow.
 
 You can connect more than one JobRat. When you do, "Save to" above the save button shows where the job goes and lets you change it.
