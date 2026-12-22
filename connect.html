@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JobRat for Chrome</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="style.css"></head>
+<body class="page">
+<main class="card">
+<header><img src="icons/128.png" alt="">JobRat for Chrome</header>
+<div class="intro"><h1 id="head"></h1><p id="say" class="quiet" role="status"></p></div>
+<div id="on" class="stack" hidden>
+  <div id="list" class="stack tight" role="radiogroup" aria-labelledby="listHead"><h2 id="listHead">Save jobs to</h2></div>
+  <button id="more" class="plain">Add another JobRat</button>
+</div>
+<div id="add" class="stack" hidden>
+  <button id="cloud">Sign in to cloud.jobrat.app</button>
+  <p id="or" class="or quiet small">or, if you run your own</p>
+  <form id="form" novalidate>
+    <label>Address of your JobRat <input type="text" id="base" placeholder="https://jobs.example.com" autocomplete="url" spellcheck="false"></label>
+    <button id="go" class="plain">Sign in to this address</button>
+  </form>
+</div>
+<p id="wrong" class="note" role="alert" style="--tone: var(--red)" hidden><svg aria-hidden="true"><use href="icons/ui.svg#circle-alert"/></svg><span></span></p>
+</main>
+<script type="module" src="connect.js"></script>
+</body>
+</html>
