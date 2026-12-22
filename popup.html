@@ -9,7 +9,7 @@
 </header>
 <main>
   <div id="reading" class="card" role="status" aria-label="Reading the page">
-    <div id="top" class="who"><div class="tile" style="--tone: var(--gray)"></div><div style="flex:1; display:grid; gap:10px; align-content:center"><div class="bone" style="width:75%"></div><div class="bone" style="width:45%"></div></div></div>
+    <div id="top" class="who"><div class="tile"></div><div style="flex:1; display:grid; gap:10px; align-content:center"><div class="bone" style="width:75%"></div><div class="bone" style="width:45%"></div></div></div>
   </div>
 
   <div id="empty" class="card empty" role="status" hidden>
@@ -37,7 +37,7 @@
       </details>
     </div>
     <label id="to" hidden>Save to <select id="which"></select></label>
-    <p id="wrong" class="note" role="alert" style="--tone: var(--red)" hidden><svg aria-hidden="true"><use href="icons/ui.svg#circle-alert"/></svg><span></span></p>
+    <p id="wrong" class="note" role="alert" style="--tone: var(--red); --tone-bg: var(--red-bg)" hidden><svg aria-hidden="true"><use href="icons/ui.svg#circle-alert"/></svg><span></span></p>
     <fieldset><legend>Have you applied?</legend>
       <label><input type="radio" name="status" value="draft" checked>Not applied yet</label>
       <label><input type="radio" name="status" value="applied">Applied today</label>

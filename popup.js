@@ -7,9 +7,10 @@ const STATUS = { new: ["New", "gray"], draft: ["Not applied yet", "gray"], appli
 let base, job;
 
 const only = (id) => { for (const x of ["reading", "empty", "job", "after"]) $(x).hidden = x !== id; };
+const paint = (el, tone) => { el.style.setProperty("--tone", `var(--${tone})`); el.style.setProperty("--tone-bg", `var(--${tone}-bg)`); };
 function chip(text, { icon, tone } = {}) {
   const c = document.createElement("span"), t = document.createElement("span");
-  c.className = tone ? "chip tone" : "chip"; if (tone) c.style.setProperty("--tone", `var(--${tone})`);
+  c.className = tone ? "chip tone" : "chip"; if (tone) paint(c, tone);
   if (icon) c.innerHTML = `<svg aria-hidden="true"><use href="icons/ui.svg#${icon}"/></svg>`;
   t.textContent = text; t.title = text; c.append(t);
   return c;
@@ -35,9 +36,8 @@ function preview() { // the card follows what is typed
   const pic = job.logo && company === job.company && Object.assign(new Image(), { src: job.logo, alt: "", onerror() { this.remove(); $("tile").textContent = (company || title || "?")[0].toUpperCase(); } });
   if (pic) $("tile").replaceChildren(pic); else $("tile").textContent = (company || title || "?")[0].toUpperCase();
   $("tile").classList.toggle("pic", !!pic);
-  $("tile").style.setProperty("--tone", job.source === "LinkedIn" ? "var(--linkedin)" : "var(--blue)");
   $("chips").replaceChildren(...[
-    job.source && chip(job.source, { tone: job.source === "LinkedIn" ? "linkedin" : "blue" }),
+    job.source && chip(job.source),
     f.location.value.trim() && chip(f.location.value.trim(), { icon: "map-pin" }), f.salary.value.trim() && chip(f.salary.value.trim(), { icon: "banknote" }),
     job.workplaceType && job.workplaceType.toLowerCase() !== f.location.value.trim().toLowerCase() && chip(job.workplaceType, { icon: "house" }), job.jobType && chip(job.jobType, { icon: "clock" }),
   ].filter(Boolean));
@@ -75,7 +75,7 @@ async function check() { // the form is usable while this runs
   } catch (e) { if (asked !== base) return; if (needsSignIn(e)) signedOut(); else wrong(e.message); }
 }
 
-function wrong(text, tone = "red") { $("wrong").lastElementChild.textContent = text && text + "."; $("wrong").style.setProperty("--tone", `var(--${tone})`); $("wrong").hidden = !text; }
+function wrong(text, tone = "red") { $("wrong").lastElementChild.textContent = text && text + "."; paint($("wrong"), tone); $("wrong").hidden = !text; }
 
 form.onsubmit = async (e) => {
   e.preventDefault(); wrong("");

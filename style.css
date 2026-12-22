@@ -1,18 +1,19 @@
-/* JobRat's own Light and Dark, with its blue for actions and the app's status colours. */
+/* The colours of web/src/index.css in JobRat, Light and Dark. Colour is for a status; everything else is grey. */
 @font-face { font-family: Inter; font-weight: 400; src: url(fonts/inter-400.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600.woff2) format("woff2"); }
 :root {
   color-scheme: light dark;
-  --bg: #f6f4ef; --fg: #2d2b28; --card: #fcfbf9; --pri: #d9d5cc; --on-pri: #2d2b28; --link: #55524c;
+  --bg: #fff; --fg: #333; --card: #fff; --pri: #333; --on-pri: #fff; --link: #3f5ac3;
   --quiet: color-mix(in oklab, var(--bg), var(--fg) 74%); --line: color-mix(in oklab, var(--bg), var(--fg) 14%);
-  --blue: #46617a; --green: #4f6543; --purple: #665a79; --jade: #45655c; --orange: #7f5439; --red: #8b4d48; --amber: #735c27; --gray: #625e55; --linkedin: #0a5eb2;
-  --shadow: 0 1px 2px rgb(45 43 40 / 6%), 0 4px 16px rgb(45 43 40 / 6%);
+  --blue: #3f5ac3; --green: #247f50; --purple: #7a47b2; --jade: #1f7f5d; --orange: #b54f00; --red: #c23a36; --amber: #8f5f00; --gray: #5f5f5f;
+  --blue-bg: #edf2fe; --green-bg: #e6f6eb; --purple-bg: #f7edfe; --jade-bg: #e6f7ed; --orange-bg: #ffefd6; --red-bg: #feebec; --amber-bg: #fff7c2;
+  --gray-bg: color-mix(in oklab, var(--bg), var(--fg) 7%);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1a18; --fg: #e6e1d6; --card: #262523; --pri: #d6d2c9; --on-pri: #1b1a18; --link: #c9c4b9; --quiet: color-mix(in oklab, var(--bg), var(--fg) 64%);
-    --blue: #9db3c9; --green: #a5b78f; --purple: #b2a7cc; --jade: #93bcae; --orange: #d8a47c; --red: #d49a92; --amber: #d4b66e; --gray: #a39d92; --linkedin: #5aa9f0;
-    --shadow: none;
+    --bg: #171717; --fg: #ebebeb; --card: color-mix(in oklab, var(--bg), var(--fg) 3%); --pri: #ebebeb; --on-pri: #171717; --link: #a1b0ff; --quiet: color-mix(in oklab, var(--bg), var(--fg) 64%);
+    --blue: #a1b0ff; --green: #6fd392; --purple: #cc9eff; --jade: #66d5a7; --orange: #ffa161; --red: #ff918c; --amber: #ffcc4a; --gray: #b3b3b3;
+    --blue-bg: #1b2446; --green-bg: #192d21; --purple-bg: #2d1c39; --jade-bg: #172d23; --orange-bg: #331e0b; --red-bg: #3b1519; --amber-bg: #302008; --gray-bg: color-mix(in oklab, var(--bg), var(--fg) 12%);
   }
 }
 * { box-sizing: border-box; }
@@ -34,30 +35,30 @@ header span { flex: 1; }
 .icon:hover { color: var(--fg); background: color-mix(in oklab, var(--bg), var(--fg) 9%); filter: none; }
 .popup main { display: grid; gap: 12px; padding: 2px 14px 14px; }
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 #top { padding: 14px; }
 .who { display: flex; gap: 12px; }
 .who > div { min-width: 0; }
-.tile { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 10px; font-size: 18px; font-weight: 600; color: var(--tone); background: color-mix(in oklab, var(--tone) 16%, transparent); }
+.tile { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 8px; font-size: 18px; font-weight: 600; color: var(--quiet); background: var(--gray-bg); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .tile.pic { background: #fff; overflow: hidden; }
 .tile img { width: 100%; height: 100%; object-fit: contain; }
-.chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 8px; font-size: 12px; border-radius: 7px; color: var(--quiet); background: color-mix(in oklab, var(--card), var(--fg) 7%); }
+.chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 8px; font-size: 12px; border-radius: 4px; color: var(--quiet); background: var(--gray-bg); }
 .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip svg { width: 13px; height: 13px; }
-.tone { color: var(--tone); background: color-mix(in oklab, var(--tone) 16%, transparent); font-weight: 600; }
+.tone { color: var(--tone); background: var(--tone-bg); }
 
 form { display: grid; gap: 12px; }
 label { display: grid; gap: 5px; font-weight: 600; font-size: 13px; }
-input[type="text"], textarea { width: 100%; font: inherit; font-size: 14px; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
-select { width: 100%; min-height: 38px; font: inherit; font-size: 14px; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 0 8px; }
+input[type="text"], textarea { width: 100%; font: inherit; font-size: 14px; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+select { width: 100%; min-height: 38px; font: inherit; font-size: 14px; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; }
 #to { grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
 textarea { resize: vertical; min-height: 104px; }
 input:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: -1px; }
 input[aria-invalid="true"] { border-color: var(--red); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-summary { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; border-top: 1px solid var(--line); border-radius: 0 0 13px 13px; }
+summary { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; }
 summary::-webkit-details-marker { display: none; }
 summary:hover { background: color-mix(in oklab, var(--card), var(--fg) 4%); }
 summary svg { color: var(--quiet); }
@@ -65,25 +66,25 @@ details[open] summary { border-radius: 0; }
 details[open] summary svg { transform: rotate(180deg); }
 .fields { display: grid; gap: 10px; padding: 4px 14px 14px; }
 
-fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border: 0; margin: 0; padding: 3px; border-radius: 11px; background: color-mix(in oklab, var(--bg), var(--fg) 8%); }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border: 0; margin: 0; padding: 3px; border-radius: 8px; background: color-mix(in oklab, var(--bg), var(--fg) 8%); }
 legend { float: left; grid-column: 1 / -1; padding: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-fieldset label { display: grid; place-items: center; min-height: 34px; border-radius: 8px; color: var(--quiet); cursor: pointer; }
+fieldset label { display: grid; place-items: center; min-height: 34px; border-radius: 6px; color: var(--quiet); cursor: pointer; }
 fieldset label:hover { color: var(--fg); }
 fieldset label:has(:checked) { color: var(--fg); background: light-dark(var(--card), color-mix(in oklab, var(--bg), var(--fg) 24%)); box-shadow: 0 1px 2px rgb(0 0 0 / 16%); }
 fieldset label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 1px; }
 fieldset input { position: absolute; opacity: 0; pointer-events: none; }
 
-button, .button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--on-pri); background: var(--pri); border: 0; border-radius: 11px; cursor: pointer; text-decoration: none; }
+button, .button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--on-pri); background: var(--pri); border: 0; border-radius: 8px; cursor: pointer; text-decoration: none; }
 button:hover, .button:hover { filter: brightness(1.08); }
 button:active, .button:active { filter: brightness(.95); }
 button:disabled { opacity: .7; cursor: default; }
 .plain { color: var(--fg); background: color-mix(in oklab, var(--bg), var(--fg) 8%); }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
-.note { display: flex; gap: 8px; padding: 9px 11px; font-size: 13px; border-radius: 10px; color: var(--tone); background: color-mix(in oklab, var(--tone) 13%, transparent); }
+.note { display: flex; gap: 8px; padding: 9px 11px; font-size: 13px; border-radius: 8px; color: var(--tone); background: var(--tone-bg); }
 .note svg { margin-top: 1px; }
 .done { display: flex; align-items: center; gap: 12px; }
-.mark { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; color: var(--green); background: color-mix(in oklab, var(--green) 18%, transparent); }
+.mark { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; color: var(--green); background: var(--green-bg); }
 .mark svg { width: 20px; height: 20px; stroke-width: 2.5; }
 .empty { display: grid; justify-items: center; gap: 10px; padding: 22px 18px; text-align: center; }
 .empty img { width: 44px; height: 44px; border-radius: 12px; }
@@ -106,7 +107,7 @@ button:disabled { opacity: .7; cursor: default; }
 .page header { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .page header img { width: 32px; height: 32px; border-radius: 9px; }
 .page .intro { display: grid; gap: 6px; }
-.address { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); overflow-wrap: anywhere; }
+.address { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow-wrap: anywhere; }
 .address label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 32px; font-size: 14px; cursor: pointer; }
 .address svg { color: var(--green); }
 .address input { width: 16px; height: 16px; margin: 0; accent-color: var(--fg); }
