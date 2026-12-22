@@ -27,13 +27,16 @@ svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; s
 .quiet { color: var(--quiet); }
 .small { font-size: 13px; }
 
-.popup { width: 372px; }
-.popup header { display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 14px; font-weight: 600; }
+.popup { width: 372px; max-height: 600px; display: flex; flex-direction: column; overflow: hidden; }
+.popup header { display: flex; align-items: center; gap: 8px; flex: none; padding: 10px 8px 10px 14px; font-weight: 600; }
 header img { width: 22px; height: 22px; border-radius: 6px; }
 header span { flex: 1; }
 .icon { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; color: var(--quiet); background: none; border: 0; border-radius: 8px; box-shadow: none; }
 .icon:hover { color: var(--fg); background: color-mix(in oklab, var(--bg), var(--fg) 9%); filter: none; }
-.popup main { display: grid; gap: 12px; padding: 2px 14px 14px; }
+.popup main { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; padding: 2px 14px 14px; }
+.popup #job { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.popup #job > .card { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.popup #job > :not(.card) { flex: none; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 #top { padding: 14px; }
